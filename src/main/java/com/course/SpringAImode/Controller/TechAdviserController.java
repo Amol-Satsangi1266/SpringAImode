@@ -54,6 +54,28 @@ public class TechAdviserController {
                 .content();
     }
 
+    @GetMapping("/conversation-history")
+    public String conversationHistory(){
+
+        Message systemMessage = new SystemMessage("You are a helpful polite Java Developer");
+        Message userMessage = new UserMessage("What is a user Message?");
+        Message priorReply = new AssistantMessage("In general Java programming, a user message usually refers to either text displayed to prompt or inform the user (using System.out.println or JOptionPane.showMessageDialog) or text entered by the user via tools like the Java Scanner Class.");
+        Message newUserMessage = new UserMessage("How to code it?");
+        List<Message> messages = new ArrayList<>();
+
+        messages.add(systemMessage);
+        messages.add(userMessage);
+        messages.add(priorReply);
+        messages.add(newUserMessage);
+
+        Prompt prompt = new Prompt(messages);
+
+        return chatClient.prompt(prompt)
+                .call()
+                .content();
+    }
+
+
 
     @GetMapping("/prompt-variables")
     public String promptVariables(@RequestParam String language, @RequestParam String task)
@@ -80,26 +102,4 @@ public class TechAdviserController {
 
     }
 }
-
-@GetMapping("/conversation-history")
-public String conversationHistory(){
-
-    Message systemMessage = new SystemMessage("You are a helpful polite Java Developer");
-    Message userMessage = new UserMessage("What is a user Message?");
-    Message priorReply = new AssistantMessage("In general Java programming, a user message usually refers to either text displayed to prompt or inform the user (using System.out.println or JOptionPane.showMessageDialog) or text entered by the user via tools like the Java Scanner Class.");
-    Message newUserMessage = new UserMessage("How to code it?");
-    List<Message> messages = new ArrayList<>();
-
-    messages.add(systemMessage);
-    messages.add(userMessage);
-    messages.add(priorReply);
-    messages.add(newUserMessage);
-
-    Prompt prompt = new Prompt(messages);
-
-    return chatClient.prompt(prompt)
-            .call()
-            .content();
-}
-
 
